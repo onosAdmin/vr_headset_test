@@ -14,12 +14,13 @@
   <script src="js/remote-players.js"></script>
   <script src="js/network.js"></script>
   <script src="js/locomotion.js"></script>
+  <script src="js/ar-toggle.js"></script>
   <style>
     html, body { margin: 0; height: 100%; background: #000; }
   </style>
 </head>
 <body>
-  <a-scene>
+  <a-scene renderer="alpha: true" webxr="optionalFeatures: local-floor, bounded-floor, hand-tracking;" xr-mode-ui="XRMode: xr" ar-toggle>
     <a-assets></a-assets>
 
     <a-entity id="rig" position="0 0 0" thumbstick-locomotion>
@@ -67,8 +68,8 @@
 
     <a-light type="ambient" color="#888888"></a-light>
     <a-light type="directional" color="#ffffff" intensity="0.6" position="1 2 1"></a-light>
-    <a-sky color="#1a1a2e"></a-sky>
-    <a-plane rotation="-90 0 0" width="20" height="20" position="0 0 0" color="#222233"></a-plane>
+    <a-sky class="ar-hide" color="#1a1a2e"></a-sky>
+    <a-plane class="ar-hide" rotation="-90 0 0" width="20" height="20" position="0 0 0" color="#222233"></a-plane>
   </a-scene>
 </body>
 </html>

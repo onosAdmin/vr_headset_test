@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>VR Multiplayer Cube</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script>window.THREE = AFRAME.THREE;</script>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="js/cube-state.js"></script>
+  <script src="js/grab-component.js"></script>
+  <script src="js/hud-component.js"></script>
+  <script src="js/pose-emitter.js"></script>
+  <script src="js/remote-players.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/locomotion.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; }
+  </style>
+</head>
+<body>
+  <a-scene>
+    <a-assets></a-assets>
+
+    <a-entity id="rig" position="0 0 0" thumbstick-locomotion>
+      <a-entity id="head" camera="active: true" look-controls wasd-controls position="0 1.6 0">
+        <a-cursor id="cursor" fuse="false" raycaster="objects: .grabbable; far: 10" grabber="sensitivity: 3; desktopOnly: true"></a-cursor>
+        <a-entity id="hud" hud-display position="0 0.5 -1.2"></a-entity>
+      </a-entity>
+      <a-entity id="leftHand" laser-controls="hand: left" raycaster="objects: .grabbable; far: 10" grabber="sensitivity: 3"></a-entity>
+      <a-entity id="rightHand" laser-controls="hand: right" raycaster="objects: .grabbable; far: 10" grabber="sensitivity: 3"></a-entity>
+      <a-entity pose-emitter></a-entity>
+    </a-entity>
+
+    <a-entity id="cube"
+              geometry="primitive: box; width: 0.6; height: 0.6; depth: 0.6"
+              material="color: #3399ff; opacity: 0.35; transparent: true; shader: standard; side: double"
+              position="0 1.6 -2"
+              cube-orientation-driver>
+      <a-entity class="grabbable" data-point-id="0" geometry="primitive: sphere; radius: 0.09" material="opacity: 0; transparent: true" position="-0.3 -0.3 -0.3">
+        <a-sphere radius="0.03" color="#ffff00"></a-sphere>
+      </a-entity>
+      <a-entity class="grabbable" data-point-id="1" geometry="primitive: sphere; radius: 0.09" material="opacity: 0; transparent: true" position="0.3 -0.3 -0.3">
+        <a-sphere radius="0.03" color="#ffff00"></a-sphere>
+      </a-entity>
+      <a-entity class="grabbable" data-point-id="2" geometry="primitive: sphere; radius: 0.09" material="opacity: 0; transparent: true" position="-0.3 0.3 -0.3">
+        <a-sphere radius="0.03" color="#ffff00"></a-sphere>
+      </a-entity>
+      <a-entity class="grabbable" data-point-id="3" geometry="primitive: sphere; radius: 0.09" material="opacity: 0; transparent: true" position="0.3 0.3 -0.3">
+        <a-sphere radius="0.03" color="#ffff00"></a-sphere>
+      </a-entity>
+      <a-entity class="grabbable" data-point-id="4" geometry="primitive: sphere; radius: 0.09" material="opacity: 0; transparent: true" position="-0.3 -0.3 0.3">
+        <a-sphere radius="0.03" color="#ffff00"></a-sphere>
+      </a-entity>
+      <a-entity class="grabbable" data-point-id="5" geometry="primitive: sphere; radius: 0.09" material="opacity: 0; transparent: true" position="0.3 -0.3 0.3">
+        <a-sphere radius="0.03" color="#ffff00"></a-sphere>
+      </a-entity>
+      <a-entity class="grabbable" data-point-id="6" geometry="primitive: sphere; radius: 0.09" material="opacity: 0; transparent: true" position="-0.3 0.3 0.3">
+        <a-sphere radius="0.03" color="#ffff00"></a-sphere>
+      </a-entity>
+      <a-entity class="grabbable" data-point-id="7" geometry="primitive: sphere; radius: 0.09" material="opacity: 0; transparent: true" position="0.3 0.3 0.3">
+        <a-sphere radius="0.03" color="#ffff00"></a-sphere>
+      </a-entity>
+    </a-entity>
+
+    <a-entity id="remote-players"></a-entity>
+
+    <a-light type="ambient" color="#888888"></a-light>
+    <a-light type="directional" color="#ffffff" intensity="0.6" position="1 2 1"></a-light>
+    <a-sky color="#1a1a2e"></a-sky>
+    <a-plane rotation="-90 0 0" width="20" height="20" position="0 0 0" color="#222233"></a-plane>
+  </a-scene>
+</body>
+</html>

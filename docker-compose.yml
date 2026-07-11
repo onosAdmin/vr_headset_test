@@ -1,0 +1,8 @@
+services:
+  vr-cube:
+    build: .
+    network_mode: host
+    environment:
+      - PORT=5000
+    volumes:
+      - ./server:/app/server
